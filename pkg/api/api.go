@@ -2,6 +2,7 @@ package api
 
 import (
 	"encoding/json"
+	"log"
 	"net/http"
 )
 
@@ -13,12 +14,16 @@ func Init(mux *http.ServeMux) {
 	mux.HandleFunc("/api/signin", signinHandler)
 }
 
-func writeJson(w http.ResponseWriter, data any) {
+func writeJSON(w http.ResponseWriter, code int, data any) {
 	w.Header().Set("Content-Type", "application/json; charset=UTF-8")
 	resp, err := json.Marshal(data)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		log.Printf("ошибка сериализации: %v", err)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	w.Write(resp)
+	w.WriteHeader(code)
+	if _, err := w.Write(resp); err != nil {
+		log.Printf("ошибка записи ответа: %v", err)
+	}
 }

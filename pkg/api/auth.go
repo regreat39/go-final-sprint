@@ -49,26 +49,26 @@ func signinHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	var buf bytes.Buffer
 	if _, err := buf.ReadFrom(r.Body); err != nil {
-		writeJson(w, map[string]string{"error": err.Error()})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
 		return
 	}
 	if err := json.Unmarshal(buf.Bytes(), &req); err != nil {
-		writeJson(w, map[string]string{"error": err.Error()})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
 		return
 	}
 
 	pass := os.Getenv("TODO_PASSWORD")
 	if req.Password != pass {
-		writeJson(w, map[string]string{"error": "Неверный пароль"})
+		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "Неверный пароль"})
 		return
 	}
 
 	token, err := createToken(pass)
 	if err != nil {
-		writeJson(w, map[string]string{"error": err.Error()})
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": err.Error()})
 		return
 	}
-	writeJson(w, map[string]string{"token": token})
+	writeJSON(w, http.StatusOK, map[string]string{"token": token})
 }
 
 func auth(next http.HandlerFunc) http.HandlerFunc {

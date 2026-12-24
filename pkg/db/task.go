@@ -1,7 +1,7 @@
 package db
 
 import (
-	"fmt"
+	"database/sql"
 	"strconv"
 )
 
@@ -75,7 +75,7 @@ func UpdateTask(task *Task) error {
 		return err
 	}
 	if count == 0 {
-		return fmt.Errorf("некорректный id")
+		return sql.ErrNoRows
 	}
 	return nil
 }
@@ -92,7 +92,7 @@ func DeleteTask(id string) error {
 		return err
 	}
 	if count == 0 {
-		return fmt.Errorf("задача не найдена")
+		return sql.ErrNoRows
 	}
 	return nil
 }
@@ -109,7 +109,7 @@ func UpdateDate(next, id string) error {
 		return err
 	}
 	if count == 0 {
-		return fmt.Errorf("задача не найдена")
+		return sql.ErrNoRows
 	}
 	return nil
 }
