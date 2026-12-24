@@ -3,9 +3,10 @@ package api
 import (
 	"database/sql"
 	"errors"
-	"final-sprint/pkg/db"
 	"net/http"
 	"time"
+
+	"final-sprint/pkg/db"
 )
 
 func doneTaskHandler(w http.ResponseWriter, r *http.Request) {

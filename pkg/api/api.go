@@ -6,7 +6,14 @@ import (
 	"net/http"
 )
 
-func Init(mux *http.ServeMux) {
+var (
+	cfgPassword string
+	cfgSecret   string
+)
+
+func Init(mux *http.ServeMux, password, secret string) {
+	cfgPassword = password
+	cfgSecret = secret
 	mux.HandleFunc("/api/nextdate", nextDateHandler)
 	mux.HandleFunc("/api/task", auth(taskHandler))
 	mux.HandleFunc("/api/tasks", auth(tasksHandler))
